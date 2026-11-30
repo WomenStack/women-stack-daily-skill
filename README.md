@@ -1,3 +1,5 @@
+**English** | [中文](./README.zh-CN.md)
+
 # women-stack-daily skill
 
 A Claude Code-style skill that lets an agent fetch the WomenStack Daily
