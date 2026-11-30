@@ -11,7 +11,13 @@
 
 ## 安装
 
-把这个文件夹复制到你的 skills 目录：
+一键安装（复制下面这句发给你的 agent）：
+
+```
+create or update a skill from https://womenstack.github.io/women-stack-daily-site/skill-install.json
+```
+
+或手动把这个文件夹复制到你的 skills 目录：
 
 ```bash
 # Claude Code（用户级）

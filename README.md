@@ -13,7 +13,13 @@ in its work. No API key, no login — the daily is a public static site.
 
 ## Install
 
-Copy this folder into your skills directory:
+One-click (paste into your agent):
+
+```
+create or update a skill from https://womenstack.github.io/women-stack-daily-site/skill-install.json
+```
+
+Or copy this folder manually into your skills directory:
 
 ```bash
 # Claude Code (user scope)

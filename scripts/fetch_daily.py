@@ -56,9 +56,11 @@ def parse_issue(page_html, lang):
     articles = []
     for m in re.finditer(r"<article[^>]*>(.*?)</article>", page_html, re.S):
         block = m.group(1)
+        # Title link; a NEW badge <span> may sit between <h3> and <a>.
         title_m = re.search(
-            r'<h3[^>]*data-lang="%s"[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>' % lang,
+            r'<h3[^>]*data-lang="%s"[^>]*>(?:\s*<span[^>]*>[^<]*</span>)*\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>' % lang,
             block, re.S)
+        new_m = re.search(r'<span class="badge-new">', block)
         summ_m = re.search(
             r'<p class="summary[^>]*data-lang="%s"[^>]*>(.*?)</p>' % lang,
             block, re.S)
@@ -67,9 +69,12 @@ def parse_issue(page_html, lang):
             block, re.S)
         if not title_m:
             continue
+        title = clean(re.sub(r"<[^>]+>", "", title_m.group(2)))
+        if new_m:
+            title = "NEW " + title
         articles.append({
             "pos": m.start(),
-            "title": clean(re.sub(r"<[^>]+>", "", title_m.group(2))),
+            "title": title,
             "url": title_m.group(1).strip(),
             "summary": clean(re.sub(r"<[^>]+>", "", summ_m.group(1))) if summ_m else "",
             "source": clean(re.sub(r"<[^>]+>", "", src_m.group(1))) if src_m else "",
